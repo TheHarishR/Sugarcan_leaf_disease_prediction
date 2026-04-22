@@ -251,5 +251,4 @@ For technical support or questions about the application, refer to the model int
 
 **Note**: This application includes placeholder implementations for YOLO and TabNet models. Replace the placeholder code with your actual trained models for full functionality.
 
-#   S u g a r c a n _ l e a f _ d i s e a s e _ p r e d i c t i o n  
- 
+#
