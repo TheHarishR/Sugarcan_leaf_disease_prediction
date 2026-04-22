@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugarcane Health Predictor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Page 1: Main Selection -->
+    <div id="page1" class="page active">
+        <div class="container">
+            <header class="header">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <h1>Sugarcane Health Predictor</h1>
+                </div>
+                <p class="subtitle">Advanced AI-powered disease and pest detection for sugarcane crops</p>
+            </header>
+            
+            <div class="selection-container">
+                <h2>Select the type of issue you want to diagnose</h2>
+                <div class="button-grid">
+                    <button class="selection-btn" onclick="selectPredictionType('larva')">
+                        <div class="btn-icon">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <h3>Early Shoot Borer - Larva</h3>
+                        <p>Detect pest larvae in sugarcane shoots</p>
+                    </button>
+                    
+                    <button class="selection-btn" onclick="selectPredictionType('dead_heart')">
+                        <div class="btn-icon">
+                            <i class="fas fa-heart-broken"></i>
+                        </div>
+                        <h3>Early Shoot Borer - Dead Heart</h3>
+                        <p>Identify dead heart disease symptoms</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Video Display -->
+    <div id="page2" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-btn" onclick="goToPage('page1')">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h2 id="page2-title">Reference Video</h2>
+            </header>
+            
+            <div class="video-container">
+                <video id="reference-video" controls>
+                    <source id="video-source" src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-info">
+                    <h3 id="video-title"></h3>
+                    <p id="video-description"></p>
+                </div>
+            </div>
+            
+            <div class="action-container">
+                <button class="proceed-btn" onclick="goToPage('page3')">
+                    <span>Proceed to Image Upload</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Image Upload -->
+    <div id="page3" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-btn" onclick="goToPage('page2')">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h2>Upload Image for Analysis</h2>
+            </header>
+            
+            <div class="upload-container">
+                <div class="upload-options">
+                    <div class="upload-option">
+                        <button class="upload-btn camera-btn" onclick="openCamera()">
+                            <i class="fas fa-camera"></i>
+                            <span>Take Photo</span>
+                        </button>
+                        <p>Use your device camera</p>
+                    </div>
+                    
+                    <div class="upload-option">
+                        <button class="upload-btn file-btn" onclick="openFileUpload()">
+                            <i class="fas fa-upload"></i>
+                            <span>Upload File</span>
+                        </button>
+                        <p>Choose from gallery</p>
+                    </div>
+                </div>
+                
+                <div class="preview-container" id="preview-container" style="display: none;">
+                    <img id="preview-image" src="" alt="Preview">
+                    <div class="preview-actions">
+                        <button class="btn-secondary" onclick="resetUpload()">
+                            <i class="fas fa-redo"></i> Retake
+                        </button>
+                        <button class="btn-primary" onclick="proceedToQuestions()">
+                            <span>Continue</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hidden inputs -->
+            <input type="file" id="file-input" accept="image/*" style="display: none;" onchange="handleFileUpload(event)">
+            <video id="camera-stream" style="display: none;" autoplay></video>
+            <canvas id="camera-canvas" style="display: none;"></canvas>
+        </div>
+    </div>
+
+    <!-- Page 4: Questions -->
+    <div id="page4" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button class="back-btn" onclick="goToPage('page3')">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h2>Diagnostic Questions</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                    <span class="progress-text" id="progress-text">1 / 39</span>
+                </div>
+            </header>
+            
+            <div class="question-container">
+                <div class="question-content">
+                    <div class="question-text">
+                        <h3 id="current-question">Loading question...</h3>
+                    </div>
+                    
+                    <div class="question-image">
+                        <img id="question-image" src="/static/images/questions/placeholder.jpg" alt="Reference image">
+                        <p class="image-caption">Reference image for this question</p>
+                    </div>
+                </div>
+                
+                <div class="answer-buttons">
+                    <button class="answer-btn yes-btn" onclick="answerQuestion('yes')">
+                        <i class="fas fa-check"></i>
+                        <span>Yes</span>
+                    </button>
+                    <button class="answer-btn no-btn" onclick="answerQuestion('no')">
+                        <i class="fas fa-times"></i>
+                        <span>No</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Results -->
+    <div id="page5" class="page">
+        <div class="container">
+            <header class="page-header">
+                <h2>Prediction Results</h2>
+            </header>
+            
+            <div class="results-container">
+                <!-- Fused Result -->
+                <div class="result-card main-result">
+                    <div class="result-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Final Prediction</h3>
+                    </div>
+                    <div class="result-content">
+                        <div class="prediction-status" id="fused-status">
+                            <span class="status-text" id="fused-text">Analyzing...</span>
+                            <span class="confidence" id="fused-confidence">0%</span>
+                        </div>
+                        <p class="weightage-info" id="weightage-info">YOLO: 55%, TabNet: 45%</p>
+                    </div>
+                </div>
+                
+                <!-- YOLO Result -->
+                <div class="result-card">
+                    <div class="result-header">
+                        <i class="fas fa-eye"></i>
+                        <h3>Image Analysis (YOLO)</h3>
+                    </div>
+                    <div class="result-content">
+                        <div class="prediction-status" id="yolo-status">
+                            <span class="status-text" id="yolo-text">Processing...</span>
+                            <span class="confidence" id="yolo-confidence">0%</span>
+                        </div>
+                        <div class="result-image">
+                            <img id="analyzed-image" src="" alt="Analyzed image">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- TabNet Result -->
+                <div class="result-card">
+                    <div class="result-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>Questionnaire Analysis (TabNet)</h3>
+                    </div>
+                    <div class="result-content">
+                        <div class="prediction-status" id="tabnet-status">
+                            <span class="status-text" id="tabnet-text">Processing...</span>
+                            <span class="confidence" id="tabnet-confidence">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-container">
+                <button class="btn-secondary" onclick="startOver()">
+                    <i class="fas fa-redo"></i> Start Over
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Processing your data...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
